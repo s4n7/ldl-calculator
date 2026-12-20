@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lipid Profile Calculator | LDL-C (Friedewald, Martin/Hopkins, Sampson)</title>
     <meta name="description" content="Free lipid profile calculator: compute LDL-C using Friedewald, Martin/Hopkins, and Sampson-NIH equations, plus VLDL-C and Non-HDL-C. Includes ATP III LDL-C categories.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- SEO Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -17,62 +15,17 @@
           "name": "Lipid Profile Calculator",
           "applicationCategory": "MedicalApplication",
           "operatingSystem": "Web",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "audience": {
-            "@type": "MedicalAudience",
-            "audienceType": "Physician"
-          },
-          "about": {
-            "@type": "MedicalEntity",
-            "name": "Lipid Profile"
-          },
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "audience": { "@type": "MedicalAudience", "audienceType": "Physician" },
+          "about": { "@type": "MedicalEntity", "name": "Lipid Profile" },
           "description": "Calculate LDL-C using Friedewald, Martin/Hopkins, and Sampson-NIH equations along with VLDL-C and Non-HDL-C."
         },
         {
           "@type": "MedicalWebPage",
           "name": "Lipid Profile Calculator",
           "description": "Calculate LDL-C using Friedewald, Martin/Hopkins, and Sampson-NIH equations. Includes Non-HDL-C and VLDL-C results with ATP III LDL-C categories.",
-          "audience": {
-            "@type": "MedicalAudience",
-            "audienceType": "Physician"
-          },
-          "medicalAudience": {
-            "@type": "MedicalAudience",
-            "audienceType": "Physician"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What is the difference between the Friedewald and Martin/Hopkins LDL-C equations?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Friedewald estimates VLDL-C as TG/5 (fixed factor), while Martin/Hopkins uses a variable factor (3.1 to 11.9) indexed by triglycerides and non-HDL cholesterol, improving accuracy at higher triglyceride levels."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "When should the Friedewald equation not be used?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Friedewald is unreliable when triglycerides are 400 mg/dL (4.5 mmol/L) or higher, and has reduced accuracy in dyslipidemia. In such cases, direct LDL-C measurement or the Martin/Hopkins or Sampson-NIH equations are preferred."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What are the ATP III LDL cholesterol categories?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Optimal: below 100 mg/dL; Near optimal: 100-129 mg/dL; Borderline high: 130-159 mg/dL; High: 160-189 mg/dL; Very high: 190 mg/dL or above."
-              }
-            }
-          ]
+          "audience": { "@type": "MedicalAudience", "audienceType": "Physician" },
+          "medicalAudience": { "@type": "MedicalAudience", "audienceType": "Physician" }
         }
       ]
     }
@@ -90,410 +43,136 @@
             --card-bg: #ffffff;
             --body-bg: #f8fafc;
         }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-        
-        body {
-            background-color: var(--body-bg);
-            color: #1e293b;
-            line-height: 1.6;
-            padding: 1rem;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--body-bg); color: #1e293b; line-height: 1.6; padding: 1rem; }
+
         .calculator-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            border-radius: 16px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
+            max-width: 1200px; margin: 0 auto; background: var(--card-bg); border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.05); overflow: hidden;
         }
-        
-        header {
-            color: #00008b;
-            padding: 1.5rem 2rem;
-            text-align: center;
-        }
-        
-        h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-        }
-        
-        .header-description {
-            max-width: 700px;
-            margin: 0 auto;
-            font-size: 0.95rem;
-            opacity: 0.9;
-        }
-        
-        .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .card-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 1.25rem;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .input-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.25rem;
-        }
-        
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        
-        label {
-            font-weight: 500;
-            font-size: 0.9rem;
-            color: var(--secondary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .input-wrapper {
-            position: relative;
-            display: flex;
-        }
-        
-        input {
-            width: 100%;
-            padding: 0.85rem 1rem;
-            padding-right: 4rem;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-        
-        input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-        }
-        
-        .unit-display {
-            position: absolute;
-            right: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--secondary);
-            font-weight: 500;
-        }
-        
-        .unit-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-top: 1rem;
-            padding: 0.75rem;
-            background-color: #f1f5f9;
-            border-radius: 8px;
-        }
-        
-        .toggle-switch {
-            position: relative;
-            display: inline-block;
-            width: 60px;
-            height: 30px;
-        }
-        
-        .toggle-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-        
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #cbd5e1;
-            transition: .4s;
-            border-radius: 30px;
-        }
-        
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 22px;
-            width: 22px;
-            left: 4px;
-            bottom: 4px;
-            background-color: white;
-            transition: .4s;
-            border-radius: 50%;
-        }
-        
-        input:checked + .slider {
-            background-color: var(--primary);
-        }
-        
-        input:checked + .slider:before {
-            transform: translateX(30px);
-        }
-        
-        .button-group {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            width: 100%;
-            padding: 1rem;
-            font-weight: 600;
-            font-size: 1.1rem;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        
-        .btn-calculate {
-            background: linear-gradient(135deg, var(--primary), #2563eb);
-            color: white;
-        }
-        
-        .btn-clear {
-            background: linear-gradient(135deg, #64748b, #475569);
-            color: white;
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-        }
-        
-        .btn:active {
-            transform: translateY(0);
-        }
-        
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.25rem;
-            margin-top: 1rem;
-        }
-        
-        .result-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            padding: 1.1rem;
-            transition: all 0.3s ease;
-        }
-        
-        .result-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-        
-        .result-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .result-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin: 0.5rem 0;
-        }
-        
-        .result-formula {
-            font-size: 0.85rem;
-            color: var(--secondary);
-            margin: 0.75rem 0;
-            padding: 0.75rem;
-            background: #f8fafc;
-            border-radius: 8px;
-            border-left: 3px solid var(--primary);
-            overflow-x: auto;
-        }
-        
-        .result-detail {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.5rem 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-        
-        .result-detail:last-child {
-            border-bottom: none;
-        }
-        
-        .warning-box {
-            padding: 1rem;
-            background-color: #fffbeb;
-            border: 1px solid #fde68a;
-            border-radius: 8px;
-            margin: 1rem 0;
-            display: flex;
-            gap: 0.75rem;
-        }
-        
-        .warning-icon {
-            color: #f59e0b;
-            font-size: 1.5rem;
-        }
-        
-        .warning-content h3 {
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-            color: #92400e;
-        }
-        
-        .warning-content p {
-            font-size: 0.9rem;
-            color: #92400e;
-        }
-        
-        .categories-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 0.75rem;
-            margin-top: 1.5rem;
-        }
-        
-        .category {
-            padding: 1rem;
-            border-radius: 8px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        
-        .category:hover {
-            transform: scale(1.03);
-        }
-        
-        .category-title {
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-        
-        .category-range {
-            font-size: 0.9rem;
-            margin-bottom: 0.75rem;
-        }
-        
-        .category-indicator {
-            font-size: 1.5rem;
-            opacity: 0.3;
-        }
-        
-        .category.active .category-indicator {
-            opacity: 1;
-        }
-        
+        header { color: #00008b; padding: 1.5rem 2rem; text-align: center; }
+        h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: .5rem; display: flex; align-items: center; justify-content: center; gap: .75rem; }
+        .header-description { max-width: 700px; margin: 0 auto; font-size: .95rem; opacity: .9; }
+
+        .icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; fill: currentColor; flex-shrink: 0; }
+        .icon-lg { width: 1.5rem; height: 1.5rem; }
+        .icon-xl { width: 1.5rem; height: 1.5rem; }
+
+        .card { background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1.5rem; }
+        .card-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.25rem; color: var(--primary); display: flex; align-items: center; gap: .5rem; }
+
+        .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
+        .input-group { display: flex; flex-direction: column; gap: .5rem; }
+        label { font-weight: 500; font-size: .9rem; color: var(--secondary); display: flex; align-items: center; gap: .5rem; }
+        .input-wrapper { position: relative; display: flex; }
+        input { width: 100%; padding: .85rem 1rem; padding-right: 4rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; font-weight: 500; transition: all .2s ease; }
+        input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
+        .unit-display { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--secondary); font-weight: 500; }
+
+        .unit-toggle { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 1rem; padding: .75rem; background-color: #f1f5f9; border-radius: 8px; }
+        .toggle-switch { position: relative; display: inline-block; width: 60px; height: 30px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background-color: #cbd5e1; transition: .4s; border-radius: 30px; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background: #fff; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(30px); }
+
+        .button-group { display: flex; gap: 1rem; margin-top: 1rem; }
+        .btn { display: flex; align-items: center; justify-content: center; gap: .75rem; width: 100%; padding: 1rem; font-weight: 600; font-size: 1.1rem; border: none; border-radius: 8px; cursor: pointer; transition: all .2s ease; }
+        .btn-calculate { background: linear-gradient(135deg, var(--primary), #2563eb); color: #fff; }
+        .btn-clear { background: linear-gradient(135deg, #64748b, #475569); color: #fff; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); }
+        .btn:active { transform: translateY(0); }
+
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+        .result-card { background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border); padding: 1.1rem; transition: all .3s ease; }
+        .result-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,.1); }
+        .result-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary); display: flex; align-items: center; gap: .5rem; }
+        .result-value { font-size: 1.5rem; font-weight: 700; margin: .5rem 0; }
+        .result-formula { font-size: .85rem; color: var(--secondary); margin: .75rem 0; padding: .75rem; background: #f8fafc; border-radius: 8px; border-left: 3px solid var(--primary); overflow-x: auto; }
+        .result-detail { display: flex; justify-content: space-between; padding: .5rem 0; border-bottom: 1px dashed #e2e8f0; }
+        .result-detail:last-child { border-bottom: none; }
+
+        .warning-box { padding: 1rem; background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; margin: 1rem 0; display: flex; gap: .75rem; }
+        .warning-icon { color: #f59e0b; font-size: 1.5rem; }
+        .warning-content h3 { font-weight: 600; margin-bottom: .25rem; color: #92400e; }
+        .warning-content ul { margin-left: 1.25rem; }
+        .warning-content li { font-size: .9rem; color: #92400e; }
+
+        .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin-top: 1.5rem; }
+        .category { padding: 1rem; border-radius: 8px; text-align: center; transition: all .3s ease; }
+        .category:hover { transform: scale(1.03); }
+        .category-title { font-weight: 600; margin-bottom: .25rem; }
+        .category-range { font-size: .9rem; margin-bottom: .75rem; }
+        .category-indicator { font-size: 1.5rem; opacity: .3; }
+        .category.active .category-indicator { opacity: 1; }
         .optimal { background-color: #dcfce7; color: #166534; }
         .near-optimal { background-color: #fef3c7; color: #92400e; }
         .borderline { background-color: #ffedd5; color: #9a3412; }
         .high { background-color: #fee2e2; color: #b91c1c; }
         .very-high { background-color: #fce7f3; color: #9d174d; }
-        
-        .disclaimer {
-            text-align: center;
-            padding: 1rem 1.5rem;
-            color: var(--secondary);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--border);
-        }
-        
+
+        .disclaimer { text-align: center; padding: 1rem 1.5rem; color: var(--secondary); font-size: .85rem; border-top: 1px solid var(--border); }
+
         @media (max-width: 768px) {
-            .input-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .results-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .button-group {
-                flex-direction: column;
-            }
-            
-            h1 {
-                font-size: 1.5rem;
-            }
+            .input-grid, .results-grid { grid-template-columns: 1fr; }
+            .button-group { flex-direction: column; }
+            h1 { font-size: 1.5rem; }
         }
     </style>
 </head>
 <body>
+    <!-- Inline SVG sprite (replaces Font Awesome CDN) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-flask" viewBox="0 0 512 512"><path d="M436 288c0-88-74-146-96-178-14-20-21-44-21-67 0-24-19-43-43-43s-43 19-43 43c0 23-7 47-21 67-22 32-96 90-96 178 0 92 72 152 160 152s160-60 160-152zm-160 108c-53 0-96-43-96-96 0-36 22-68 47-95 16-17 33-35 49-58 16 23 33 41 49 58 25 27 47 59 47 95 0 53-43 96-96 96z"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 512 512"><path d="M496 384H160v-16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v16H16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h80v16c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-16h336c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zm0-160h-80v-16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v16H16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h336v16c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-16h80c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zm0-160H288v-16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v16H16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h208v16c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-16h208c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16z"/></symbol>
+        <symbol id="i-heartbeat" viewBox="0 0 512 512"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5zM288 264h-32c-4.4 0-8 3.6-8 8v24h-24c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8h24v24c0 4.4 3.6 8 8 8h16c4.4 0 8-3.6 8-8v-24h24c4.4 0 8-3.6 8-8v-16c0-4.4-3.6-8-8-8h-24v-24c0-4.4-3.6-8-8-8zm0 0"/></symbol>
+        <symbol id="i-tint" viewBox="0 0 352 512"><path d="M205.22 22.09c-7.94-28.78-49.44-30.12-58.44 0C100.01 179.85 0 222.72 0 333.91 0 432.35 78.72 512 176 512s176-79.65 176-178.09c0-111.75-99.79-153.34-146.78-311.82zM176 448c-61.75 0-112-50.25-112-112 0-8.84 7.16-16 16-16s16 7.16 16 16c0 44.11 35.89 80 80 80 8.84 0 16 7.16 16 16s-7.16 16-16 16z"/></symbol>
+        <symbol id="i-vial" viewBox="0 0 480 512"><path d="M477.7 186.1L108.8 421.1 197 509.3c18.7 18.7 49.1 18.7 67.9 0l63.2-63.2c18.7-18.7 18.7-49.1 0-67.9l-34-34 265.3-263.7c15.5-15.7 15.5-41.1-.2-56.8l-15.2-15.2c-15.7-15.7-41.1-15.7-56.8 0L146.6 453.2l-34-34c-18.7-18.7-18.7-49.1 0-67.9l63.2-63.2c18.7-18.7 49.1-18.7 67.9 0l18.7 18.7 88.2-234.9c3.5-9.3-1.1-19.6-10.4-23.1s-19.6 1.1-23.1 10.4l-88.2 234.9-7.9-7.9c-18.7-18.7-49.1-18.7-67.9 0z"/></symbol>
+        <symbol id="i-calculator" viewBox="0 0 320 512"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H256c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zm48 160c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16h16c8.8 0 16 7.2 16 16v16zM80 224h32c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V240c0-8.8 7.2-16 16-16zm0 80h32c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V320c0-8.8 7.2-16 16-16zm0 80h32c8.8 0 16 7.2 16 16v48c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V400c0-8.8 7.2-16 16-16zm96-240h32c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16zm0 80h32c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V240c0-8.8 7.2-16 16-16zm0 80h32c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V320c0-8.8 7.2-16 16-16zm0 80h32c8.8 0 16 7.2 16 16v48c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V400c0-8.8 7.2-16 16-16z"/></symbol>
+        <symbol id="i-eraser" viewBox="0 0 512 512"><path d="M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0z"/></symbol>
+        <symbol id="i-chart-line" viewBox="0 0 512 512"><path d="M496 384H64V80c0-8.8-7.2-16-16-16H16C7.2 64 0 71.2 0 80v336c0 17.7 14.3 32 32 32h464c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zM464 96h-99.2c-17.2 0-25.7 20.8-13.6 33l36.4 36.4-163.9 163.9-78.1-78.1c-9.4-9.4-24.6-9.4-33.9 0l-64 64c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l47.2-47.2 78.1 78.1c9.4 9.4 24.6 9.4 33.9 0l180.9-180.9 36.4 36.4c12.2 12.2 33 3.6 33-13.6V112c0-8.8-7.2-16-16-16z"/></symbol>
+        <symbol id="i-user-md" viewBox="0 0 448 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4zM224 320c-35.3 0-64 28.7-64 64h128c0-35.3-28.7-64-64-64zm0 96c-17.7 0-32 14.3-32 32h64c0-17.7-14.3-32-32-32z"/></symbol>
+        <symbol id="i-microscope" viewBox="0 0 512 512"><path d="M160 320h12v16c0 8.8 7.2 16 16 16h40c8.8 0 16-7.2 16-16v-16h12c17.7 0 32-14.3 32-32V64c0-17.7-14.3-32-32-32h-12V16c0-8.8-7.2-16-16-16h-40c-8.8 0-16 7.2-16 16v16h-12c-17.7 0-32 14.3-32 32v224c0 17.7 14.3 32 32 32zm16-224h48v160h-48V96zM448 448H64c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h384c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zm-64-160c-35.3 0-64 28.7-64 64s28.7 64 64 64 64-28.7 64-64-28.7-64-64-64z"/></symbol>
+        <symbol id="i-dna" viewBox="0 0 448 512"><path d="M416 0c-17.7 0-32 14.3-32 32v64c0 62.6-34.7 116.9-86.3 144.5 51.6 27.6 86.3 81.9 86.3 144.5v64c0 17.7 14.3 32 32 32s32-14.3 32-32v-64c0-46.3-18.6-88.1-48.6-118.6C429.4 236.1 448 194.3 448 148V32c0-17.7-14.3-32-32-32zM32 480c17.7 0 32-14.3 32-32v-64c0-62.6 34.7-116.9 86.3-144.5C98.7 211.9 64 157.6 64 95V32C64 14.3 49.7 0 32 0S0 14.3 0 32v63c0 46.3 18.6 88.1 48.6 118.6C18.6 243.9 0 285.7 0 332v64c0 17.7 14.3 32 32 32s32-14.3 32-32v-64c0-35.3 28.7-64 64-64h128c35.3 0 64 28.7 64 64v64c0 17.7 14.3 32 32 32s32-14.3 32-32v-64c0-46.3-18.6-88.1-48.6-118.6C370.6 243.9 352 202.1 352 148V95c0-17.7-14.3-32-32-32s-32 14.3-32 32v53c0 35.3-28.7 64-64 64H128c-35.3 0-64-28.7-64-64V32C64 14.3 49.7 0 32 0z"/></symbol>
+        <symbol id="i-list" viewBox="0 0 512 512"><path d="M80 48c-17.7 0-32 14.3-32 32s14.3 32 32 32 32-14.3 32-32-14.3-32-32-32zm0 144c-17.7 0-32 14.3-32 32s14.3 32 32 32 32-14.3 32-32-14.3-32-32-32zm0 144c-17.7 0-32 14.3-32 32s14.3 32 32 32 32-14.3 32-32-14.3-32-32-32zM192 64h288c8.8 0 16-7.2 16-16V32c0-8.8-7.2-16-16-16H192c-8.8 0-16 7.2-16 16v16c0 8.8 7.2 16 16 16zm0 144h288c8.8 0 16-7.2 16-16v-16c0-8.8-7.2-16-16-16H192c-8.8 0-16 7.2-16 16v16c0 8.8 7.2 16 16 16zm0 144h288c8.8 0 16-7.2 16-16v-16c0-8.8-7.2-16-16-16H192c-8.8 0-16 7.2-16 16v16c0 8.8 7.2 16 16 16zM80 384c-17.7 0-32 14.3-32 32s14.3 32 32 32 32-14.3 32-32-14.3-32-32-32zM192 448h288c8.8 0 16-7.2 16-16v-16c0-8.8-7.2-16-16-16H192c-8.8 0-16 7.2-16 16v16c0 8.8 7.2 16 16 16z"/></symbol>
+        <symbol id="i-warning" viewBox="0 0 576 512"><path d="M569.517 440.013C587.975 472.007 564.806 512 527.94 512H48.054c-36.937 0-59.999-40.055-41.577-71.987L246.423 23.985c18.467-32.009 64.72-31.951 83.154 0l239.94 416.028zM288 354c-25.405 0-46 20.595-46 46s20.595 46 46 46 46-20.595 46-46-20.595-46-46-46zm-43.673-165.346l7.418 136c.347 6.364 5.609 11.346 11.982 11.346h48.546c6.373 0 11.635-4.982 11.982-11.346l7.418-136c.375-6.874-5.098-12.654-11.982-12.654h-63.383c-6.884 0-12.356 5.78-11.981 12.654z"/></symbol>
+        <symbol id="i-check-circle" viewBox="0 0 512 512"><path d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"/></symbol>
+        <symbol id="i-circle" viewBox="0 0 512 512"><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 464c-119.103 0-216-96.897-216-216S136.897 40 256 40s216 96.897 216 216-96.897 216-216 216z"/></symbol>
+    </svg>
+
     <div class="calculator-container">
         <header>
-            <h1><i class="fas fa-flask"></i> Lipid Profile Calculator</h1>
+            <h1><svg class="icon icon-lg"><use href="#i-flask"/></svg> Lipid Profile Calculator</h1>
             <p class="header-description">Calculate LDL-C using Friedewald, Martin/Hopkins, and Sampson-NIH equations along with VLDL-C and Non-HDL-C</p>
         </header>
-        
-        <main class="p-4 md:p-6">
+
+        <main>
             <div class="card">
-                <h2 class="card-title"><i class="fas fa-sliders-h"></i> Input Parameters</h2>
-                
+                <h2 class="card-title"><svg class="icon"><use href="#i-sliders"/></svg> Input Parameters</h2>
                 <div class="input-grid">
                     <div class="input-group">
-                        <label for="hdl"><i class="fas fa-heartbeat"></i> HDL-Cholesterol</label>
+                        <label for="hdl"><svg class="icon"><use href="#i-heartbeat"/></svg> HDL-Cholesterol</label>
                         <div class="input-wrapper">
                             <input type="number" id="hdl" value="50">
                             <span class="unit-display" id="hdlUnit">mg/dL</span>
                         </div>
                     </div>
-                    
                     <div class="input-group">
-                        <label for="tc"><i class="fas fa-tint"></i> Total Cholesterol</label>
+                        <label for="tc"><svg class="icon"><use href="#i-tint"/></svg> Total Cholesterol</label>
                         <div class="input-wrapper">
                             <input type="number" id="tc" value="200">
                             <span class="unit-display" id="tcUnit">mg/dL</span>
                         </div>
                     </div>
-                    
                     <div class="input-group">
-                        <label for="tg"><i class="fas fa-vial"></i> Triglycerides</label>
+                        <label for="tg"><svg class="icon"><use href="#i-vial"/></svg> Triglycerides</label>
                         <div class="input-wrapper">
                             <input type="number" id="tg" value="150">
                             <span class="unit-display" id="tgUnit">mg/dL</span>
                         </div>
                     </div>
                 </div>
-                
                 <div class="unit-toggle">
                     <span>mg/dL</span>
                     <label class="toggle-switch">
@@ -502,110 +181,82 @@
                     </label>
                     <span>mmol/L</span>
                 </div>
-                
                 <div class="button-group">
-                    <button id="calculateBtn" class="btn btn-calculate">
-                        <i class="fas fa-calculator"></i> Calculate LDL
-                    </button>
-                    <button id="clearBtn" class="btn btn-clear">
-                        <i class="fas fa-eraser"></i> Clear
-                    </button>
+                    <button id="calculateBtn" class="btn btn-calculate"><svg class="icon"><use href="#i-calculator"/></svg> Calculate LDL</button>
+                    <button id="clearBtn" class="btn btn-clear"><svg class="icon"><use href="#i-eraser"/></svg> Clear</button>
                 </div>
             </div>
-            
+
             <div id="warnings"></div>
-            
+
             <div class="card">
-                <h2 class="card-title"><i class="fas fa-chart-line"></i> Calculated Results</h2>
-                
+                <h2 class="card-title"><svg class="icon"><use href="#i-chart-line"/></svg> Calculated Results</h2>
                 <div class="results-grid">
                     <div class="result-card">
-                        <h3 class="result-title"><i class="fas fa-calculator"></i> Non-HDL Cholesterol</h3>
+                        <h3 class="result-title"><svg class="icon"><use href="#i-calculator"/></svg> Non-HDL Cholesterol</h3>
                         <div class="result-value" id="nonHdlResult">150 mg/dL</div>
                         <div class="result-formula">Non-HDL-C = TC − HDL-C</div>
                     </div>
-                    
                     <div class="result-card">
-                        <h3 class="result-title"><i class="fas fa-user-md"></i> Friedewald Method</h3>
-                        <div class="result-detail">
-                            <span>LDL-C:</span>
-                            <span id="friedewaldLdl">100.0 mg/dL</span>
-                        </div>
-                        <div class="result-detail">
-                            <span>VLDL-C:</span>
-                            <span id="friedewaldVldl">30.0 mg/dL</span>
-                        </div>
+                        <h3 class="result-title"><svg class="icon"><use href="#i-user-md"/></svg> Friedewald Method</h3>
+                        <div class="result-detail"><span>LDL-C:</span><span id="friedewaldLdl">100.0 mg/dL</span></div>
+                        <div class="result-detail"><span>VLDL-C:</span><span id="friedewaldVldl">30.0 mg/dL</span></div>
                         <div class="result-formula">LDL-C = TC − HDL-C − (TG / 5)</div>
                     </div>
-                    
                     <div class="result-card">
-                        <h3 class="result-title"><i class="fas fa-microscope"></i> Martin/Hopkins Method</h3>
-                        <div class="result-detail">
-                            <span>LDL-C:</span>
-                            <span id="martinLdl">98.5 mg/dL</span>
-                        </div>
-                        <div class="result-detail">
-                            <span>VLDL-C:</span>
-                            <span id="martinVldl">31.5 mg/dL</span>
-                        </div>
+                        <h3 class="result-title"><svg class="icon"><use href="#i-microscope"/></svg> Martin/Hopkins Method</h3>
+                        <div class="result-detail"><span>LDL-C:</span><span id="martinLdl">98.5 mg/dL</span></div>
+                        <div class="result-detail"><span>VLDL-C:</span><span id="martinVldl">31.5 mg/dL</span></div>
                         <div class="result-formula">LDL-C = TC − HDL-C − (TG / factor)</div>
                     </div>
-                    
                     <div class="result-card">
-                        <h3 class="result-title"><i class="fas fa-dna"></i> Sampson-NIH Method</h3>
-                        <div class="result-detail">
-                            <span>LDL-C:</span>
-                            <span id="sampsonLdl">102.3 mg/dL</span>
-                        </div>
-                        <div class="result-detail">
-                            <span>VLDL-C:</span>
-                            <span id="sampsonVldl">28.7 mg/dL</span>
-                        </div>
+                        <h3 class="result-title"><svg class="icon"><use href="#i-dna"/></svg> Sampson-NIH Method</h3>
+                        <div class="result-detail"><span>LDL-C:</span><span id="sampsonLdl">102.3 mg/dL</span></div>
+                        <div class="result-detail"><span>VLDL-C:</span><span id="sampsonVldl">28.7 mg/dL</span></div>
                         <div class="result-formula">
                             LDL-C = TC/0.948 − HDL-C/0.971 − (TG/8.56 + (TG × nonHDL-C)/2,140 − TG²/16,100) − 9.44<br>
                             VLDL-C = TG/8.59 + (TG × nonHDL-C)/2,250 − TG²/16,500
                         </div>
                     </div>
                 </div>
-                
-                <h3 class="card-title" style="margin-top: 2rem;"><i class="fas fa-list"></i> LDL Cholesterol Categories (ATP III)</h3>
+
+                <h3 class="card-title" style="margin-top: 2rem;"><svg class="icon"><use href="#i-list"/></svg> LDL Cholesterol Categories (ATP III)</h3>
                 <div class="categories-grid">
                     <div class="category optimal" id="optimalCategory">
                         <div class="category-title">Optimal</div>
                         <div class="category-range">&lt;100 mg/dL</div>
-                        <div class="category-indicator"><i class="fas fa-check-circle"></i></div>
+                        <div class="category-indicator"><svg class="icon icon-xl"><use href="#i-check-circle"/></svg></div>
                     </div>
                     <div class="category near-optimal" id="nearOptimalCategory">
                         <div class="category-title">Near Optimal</div>
                         <div class="category-range">100–129 mg/dL</div>
-                        <div class="category-indicator"><i class="fas fa-circle"></i></div>
+                        <div class="category-indicator"><svg class="icon icon-xl"><use href="#i-circle"/></svg></div>
                     </div>
                     <div class="category borderline" id="borderlineCategory">
                         <div class="category-title">Borderline</div>
                         <div class="category-range">130–159 mg/dL</div>
-                        <div class="category-indicator"><i class="fas fa-circle"></i></div>
+                        <div class="category-indicator"><svg class="icon icon-xl"><use href="#i-circle"/></svg></div>
                     </div>
                     <div class="category high" id="highCategory">
                         <div class="category-title">High</div>
                         <div class="category-range">160–189 mg/dL</div>
-                        <div class="category-indicator"><i class="fas fa-circle"></i></div>
+                        <div class="category-indicator"><svg class="icon icon-xl"><use href="#i-circle"/></svg></div>
                     </div>
                     <div class="category very-high" id="veryHighCategory">
                         <div class="category-title">Very High</div>
                         <div class="category-range">≥190 mg/dL</div>
-                        <div class="category-indicator"><i class="fas fa-circle"></i></div>
+                        <div class="category-indicator"><svg class="icon icon-xl"><use href="#i-circle"/></svg></div>
                     </div>
                 </div>
             </div>
         </main>
-        
+
         <div class="disclaimer">
             <p>For educational purposes only. Consult a healthcare professional for medical advice. No data is stored.</p>
         </div>
     </div>
 
     <script>
-        // DOM Elements
         const unitToggle = document.getElementById('unitToggle');
         const hdlInput = document.getElementById('hdl');
         const tcInput = document.getElementById('tc');
@@ -623,19 +274,11 @@
         const martinVldl = document.getElementById('martinVldl');
         const sampsonLdl = document.getElementById('sampsonLdl');
         const sampsonVldl = document.getElementById('sampsonVldl');
-        
-        // Default values
-        const DEFAULT_VALUES = {
-            hdl: 50,
-            tc: 200,
-            tg: 150
-        };
-        
-        // Conversion factors
+
+        const DEFAULT_VALUES = { hdl: 50, tc: 200, tg: 150 };
         const CHOL_CONVERSION = 38.67;
         const TRIG_CONVERSION = 88.57;
-        
-        // Martin/Hopkins lookup table
+
         const martinTable = [
             { min: 0, max: 49, factors: [3.5, 3.4, 3.3, 3.3, 3.2, 3.1] },
             { min: 50, max: 56, factors: [4.0, 3.9, 3.7, 3.6, 3.6, 3.4] },
@@ -668,232 +311,180 @@
             { min: 293, max: 399, factors: [9.5, 8.3, 7.5, 7.0, 6.5, 5.9] },
             { min: 400, max: 99999, factors: [11.9, 10.0, 8.8, 8.1, 7.5, 6.7] }
         ];
-        
-        // Event listeners
+
         unitToggle.addEventListener('change', toggleUnits);
         calculateBtn.addEventListener('click', calculate);
         clearBtn.addEventListener('click', clearInputs);
-        
-        // Initialize
+
         calculate();
-        
+
         function toggleUnits() {
             const isMmol = unitToggle.checked;
-            
-            // Update unit labels
             const unit = isMmol ? 'mmol/L' : 'mg/dL';
             hdlUnit.textContent = unit;
             tcUnit.textContent = unit;
             tgUnit.textContent = unit;
-            
-            // Convert input values
             convertInputs(isMmol ? 'toMmol' : 'toMg');
-            
-            // Recalculate
             calculate();
         }
-        
+
         function convertInputs(direction) {
-            const inputs = [hdlInput, tcInput, tgInput];
-            
-            inputs.forEach((input, index) => {
+            [hdlInput, tcInput, tgInput].forEach((input, index) => {
                 let value = parseFloat(input.value) || 0;
-                
                 if (direction === 'toMmol') {
-                    // mg/dL to mmol/L
                     value = index < 2 ? value / CHOL_CONVERSION : value / TRIG_CONVERSION;
                 } else {
-                    // mmol/L to mg/dL
                     value = index < 2 ? value * CHOL_CONVERSION : value * TRIG_CONVERSION;
                 }
-                
                 input.value = value.toFixed(2);
             });
         }
-        
+
         function calculate() {
-            // Get input values
             let hdl = parseFloat(hdlInput.value) || 0;
             let tc = parseFloat(tcInput.value) || 0;
             let tg = parseFloat(tgInput.value) || 0;
-            
+
             const isMmol = unitToggle.checked;
-            let unit = isMmol ? 'mmol/L' : 'mg/dL';
-            
-            // Convert to mg/dL for calculations
+            const unit = isMmol ? 'mmol/L' : 'mg/dL';
+
             if (isMmol) {
                 hdl = hdl * CHOL_CONVERSION;
                 tc = tc * CHOL_CONVERSION;
                 tg = tg * TRIG_CONVERSION;
             }
-            
-            // Validate inputs
+
             const warnings = [];
             if (hdl <= 0 || tc <= 0 || tg < 0) {
                 warnings.push('Please enter valid positive values for all fields');
             }
-            
-            // Calculate Non-HDL-C
+
             const nonHdl = tc - hdl;
             nonHdlResult.textContent = formatResult(nonHdl, isMmol, CHOL_CONVERSION) + ' ' + unit;
-            
-            // Calculate Friedewald
-            let friedewaldLdlValue = 0;
-            let friedewaldVldlValue = 0;
+
+            // Friedewald
+            let friedewaldLdlValue = 0, friedewaldVldlValue = 0;
             if (tg < 400) {
                 friedewaldVldlValue = tg / 5;
                 friedewaldLdlValue = nonHdl - friedewaldVldlValue;
             } else {
                 warnings.push('Friedewald equation not accurate for TG ≥ 400 mg/dL');
             }
-            
             friedewaldLdl.textContent = formatResult(friedewaldLdlValue, isMmol, CHOL_CONVERSION) + ' ' + unit;
             friedewaldVldl.textContent = formatResult(friedewaldVldlValue, isMmol, CHOL_CONVERSION) + ' ' + unit;
-            
-            // Calculate Martin/Hopkins
-            let factor = 0;
-            let martinLdlValue = 0;
-            let martinVldlValue = 0;
-            
+
+            // Martin/Hopkins
+            let factor = 0, martinLdlValue = 0, martinVldlValue = 0;
             if (tg <= 800) {
-                // Determine column index based on Non-HDL-C
                 let colIndex;
                 if (nonHdl < 100) colIndex = 0;
-                else if (nonHdl >= 100 && nonHdl <= 129) colIndex = 1;
-                else if (nonHdl >= 130 && nonHdl <= 159) colIndex = 2;
-                else if (nonHdl >= 160 && nonHdl <= 189) colIndex = 3;
-                else if (nonHdl >= 190 && nonHdl <= 219) colIndex = 4;
-                else if (nonHdl >= 220) colIndex = 5;
-                
-                // Find the appropriate row in the lookup table
-                let row = martinTable.find(r => tg >= r.min && tg <= r.max);
-                if (!row) {
-                    // Use last row if TG is above the highest range
-                    row = martinTable[martinTable.length - 1];
-                }
-                
+                else if (nonHdl <= 129) colIndex = 1;
+                else if (nonHdl <= 159) colIndex = 2;
+                else if (nonHdl <= 189) colIndex = 3;
+                else if (nonHdl <= 219) colIndex = 4;
+                else colIndex = 5;
+
+                let row = martinTable.find(r => tg >= r.min && tg <= r.max) || martinTable[martinTable.length - 1];
                 factor = row.factors[colIndex];
                 martinVldlValue = tg / factor;
                 martinLdlValue = nonHdl - martinVldlValue;
             } else {
                 warnings.push('Martin/Hopkins equation not recommended for TG > 800 mg/dL');
             }
-            
             martinLdl.textContent = formatResult(martinLdlValue, isMmol, CHOL_CONVERSION) + ' ' + unit;
             martinVldl.textContent = formatResult(martinVldlValue, isMmol, CHOL_CONVERSION) + ' ' + unit;
-            
-            // Calculate Sampson-NIH (both equations verified against published formulas)
-            let sampsonLdlValue = 0;
-            let sampsonVldlValue = 0;
-            
+
+            // Sampson-NIH
+            let sampsonLdlValue = 0, sampsonVldlValue = 0;
             if (tg <= 3000) {
-                // Sampson-NIH VLDL-C: TG/8.59 + (TG × nonHDL-C)/2250 − TG²/16500
                 sampsonVldlValue = tg / 8.59 + (tg * nonHdl) / 2250 - (tg ** 2) / 16500;
-                // Sampson-NIH LDL-C: TC/0.948 − HDL-C/0.971 − (TG/8.56 + (TG × nonHDL-C)/2140 − TG²/16100) − 9.44
                 sampsonLdlValue = tc / 0.948 - hdl / 0.971 - (tg / 8.56 + (tg * nonHdl) / 2140 - (tg ** 2) / 16100) - 9.44;
             } else {
                 warnings.push('Sampson equation not recommended for TG > 3000 mg/dL');
             }
-            
             sampsonLdl.textContent = formatResult(sampsonLdlValue, isMmol, CHOL_CONVERSION) + ' ' + unit;
             sampsonVldl.textContent = formatResult(sampsonVldlValue, isMmol, CHOL_CONVERSION) + ' ' + unit;
-            
-            // Show warnings
+
             displayWarnings(warnings, tg);
-            
-            // Update LDL category indicators (based on Martin/Hopkins LDL-C)
             updateLdlCategory(martinLdlValue);
         }
-        
+
         function formatResult(value, isMmol, conversionFactor) {
             if (isNaN(value) || value < 0) return 'N/A';
-            
-            // Convert back to mmol/L if needed
-            if (isMmol) {
-                value = value / conversionFactor;
-            }
-            
+            if (isMmol) value = value / conversionFactor;
             return value.toFixed(1);
         }
-        
+
         function displayWarnings(warnings, tg) {
-            warningsContainer.innerHTML = '';
-            
-            // Add TG-specific warnings
-            if (tg > 400) {
-                warnings.push('Triglycerides > 400 mg/dL: Friedewald equation may be inaccurate');
+            if (tg > 400) warnings.push('Triglycerides > 400 mg/dL: Friedewald equation may be inaccurate');
+            if (tg > 800) warnings.push('Triglycerides > 800 mg/dL: All equations may have reduced accuracy');
+
+            if (warnings.length === 0) {
+                warningsContainer.innerHTML = '';
+                return;
             }
-            if (tg > 800) {
-                warnings.push('Triglycerides > 800 mg/dL: All equations may have reduced accuracy');
-            }
-            
-            if (warnings.length === 0) return;
-            
+
             const warningDiv = document.createElement('div');
             warningDiv.className = 'warning-box';
-            
-            let html = '<div class="warning-icon"><i class="fas fa-exclamation-triangle"></i></div>';
-            html += '<div class="warning-content">';
-            html += '<h3>Calculation Notes</h3>';
-            html += '<div><ul class="warning-list">';
-            
-            warnings.forEach(warning => {
-                html += `<li>${warning}</li>`;
-            });
-            
-            html += '</ul></div></div>';
-            
+
+            let html = '<div class="warning-icon"><svg class="icon icon-lg"><use href="#i-warning"/></svg></div>';
+            html += '<div class="warning-content"><h3>Calculation Notes</h3><ul class="warning-list">';
+            warnings.forEach(w => { html += `<li>${w}</li>`; });
+            html += '</ul></div>';
+
             warningDiv.innerHTML = html;
+            warningsContainer.innerHTML = '';
             warningsContainer.appendChild(warningDiv);
         }
-        
+
         function updateLdlCategory(ldlValue) {
-            // Reset all categories
-            document.querySelectorAll('.category').forEach(cat => {
-                cat.classList.remove('active');
-            });
-            
-            // Determine category and highlight active one
-            if (ldlValue < 100) {
-                document.getElementById('optimalCategory').classList.add('active');
-            } 
-            else if (ldlValue >= 100 && ldlValue <= 129) {
-                document.getElementById('nearOptimalCategory').classList.add('active');
-            } 
-            else if (ldlValue >= 130 && ldlValue <= 159) {
-                document.getElementById('borderlineCategory').classList.add('active');
-            } 
-            else if (ldlValue >= 160 && ldlValue <= 189) {
-                document.getElementById('highCategory').classList.add('active');
-            } 
-            else if (ldlValue >= 190) {
-                document.getElementById('veryHighCategory').classList.add('active');
-            }
+            document.querySelectorAll('.category').forEach(cat => cat.classList.remove('active'));
+            if (ldlValue < 100) document.getElementById('optimalCategory').classList.add('active');
+            else if (ldlValue <= 129) document.getElementById('nearOptimalCategory').classList.add('active');
+            else if (ldlValue <= 159) document.getElementById('borderlineCategory').classList.add('active');
+            else if (ldlValue <= 189) document.getElementById('highCategory').classList.add('active');
+            else if (ldlValue >= 190) document.getElementById('veryHighCategory').classList.add('active');
         }
-        
+
         function clearInputs() {
-            // Reset input values to defaults
             hdlInput.value = DEFAULT_VALUES.hdl;
             tcInput.value = DEFAULT_VALUES.tc;
             tgInput.value = DEFAULT_VALUES.tg;
-            
-            // Reset unit toggle to mg/dL
             unitToggle.checked = false;
             hdlUnit.textContent = 'mg/dL';
             tcUnit.textContent = 'mg/dL';
             tgUnit.textContent = 'mg/dL';
-            
-            // Clear warnings
             warningsContainer.innerHTML = '';
-            
-            // Reset LDL category indicators
-            document.querySelectorAll('.category').forEach(cat => {
-                cat.classList.remove('active');
-            });
-            
-            // Recalculate with default values
+            document.querySelectorAll('.category').forEach(cat => cat.classList.remove('active'));
             calculate();
         }
+    </script>
+
+    <!-- Auto-height sender for iframe embedding on clinicalsci.info -->
+    <script>
+    (function () {
+        function sendHeight() {
+            var el = document.querySelector('.calculator-container') || document.body;
+            var height = Math.ceil(el.getBoundingClientRect().height + 32);
+            window.parent.postMessage({
+                type: 'ldl-calculator-height',
+                height: height
+            }, 'https://clinicalsci.info');
+        }
+
+        window.addEventListener('load', sendHeight);
+        window.addEventListener('resize', sendHeight);
+        document.addEventListener('DOMContentLoaded', sendHeight);
+
+        if (window.ResizeObserver) {
+            var target = document.querySelector('.calculator-container') || document.body;
+            new ResizeObserver(sendHeight).observe(target);
+        }
+
+        setTimeout(sendHeight, 300);
+        setTimeout(sendHeight, 1000);
+        setTimeout(sendHeight, 2500);
+    })();
     </script>
 </body>
 </html>

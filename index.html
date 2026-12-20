@@ -3,8 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lipid Profile Calculator</title>
+    <title>Lipid Profile Calculator | LDL-C (Friedewald, Martin/Hopkins, Sampson)</title>
+    <meta name="description" content="Free lipid profile calculator: compute LDL-C using Friedewald, Martin/Hopkins, and Sampson-NIH equations, plus VLDL-C and Non-HDL-C. Includes ATP III LDL-C categories.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SEO Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lipid Profile Calculator",
+          "applicationCategory": "MedicalApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "audience": {
+            "@type": "MedicalAudience",
+            "audienceType": "Physician"
+          },
+          "about": {
+            "@type": "MedicalEntity",
+            "name": "Lipid Profile"
+          },
+          "description": "Calculate LDL-C using Friedewald, Martin/Hopkins, and Sampson-NIH equations along with VLDL-C and Non-HDL-C."
+        },
+        {
+          "@type": "MedicalWebPage",
+          "name": "Lipid Profile Calculator",
+          "description": "Calculate LDL-C using Friedewald, Martin/Hopkins, and Sampson-NIH equations. Includes Non-HDL-C and VLDL-C results with ATP III LDL-C categories.",
+          "audience": {
+            "@type": "MedicalAudience",
+            "audienceType": "Physician"
+          },
+          "medicalAudience": {
+            "@type": "MedicalAudience",
+            "audienceType": "Physician"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the difference between the Friedewald and Martin/Hopkins LDL-C equations?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Friedewald estimates VLDL-C as TG/5 (fixed factor), while Martin/Hopkins uses a variable factor (3.1 to 11.9) indexed by triglycerides and non-HDL cholesterol, improving accuracy at higher triglyceride levels."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "When should the Friedewald equation not be used?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Friedewald is unreliable when triglycerides are 400 mg/dL (4.5 mmol/L) or higher, and has reduced accuracy in dyslipidemia. In such cases, direct LDL-C measurement or the Martin/Hopkins or Sampson-NIH equations are preferred."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the ATP III LDL cholesterol categories?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Optimal: below 100 mg/dL; Near optimal: 100-129 mg/dL; Borderline high: 130-159 mg/dL; High: 160-189 mg/dL; Very high: 190 mg/dL or above."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <style>
         :root {
             --primary: #3b82f6;
@@ -274,6 +347,7 @@
             background: #f8fafc;
             border-radius: 8px;
             border-left: 3px solid var(--primary);
+            overflow-x: auto;
         }
         
         .result-detail {
@@ -356,11 +430,11 @@
         .high { background-color: #fee2e2; color: #b91c1c; }
         .very-high { background-color: #fce7f3; color: #9d174d; }
         
-        footer {
+        .disclaimer {
             text-align: center;
-            padding: 1.5rem;
+            padding: 1rem 1.5rem;
             color: var(--secondary);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             border-top: 1px solid var(--border);
         }
         
@@ -387,7 +461,7 @@
     <div class="calculator-container">
         <header>
             <h1><i class="fas fa-flask"></i> Lipid Profile Calculator</h1>
-            <p class="header-description">Calculate LDL-C using Friedewald, Martin/Hopkins, and Sampson equations along with VLDL-C and Non-HDL-C</p>
+            <p class="header-description">Calculate LDL-C using Friedewald, Martin/Hopkins, and Sampson-NIH equations along with VLDL-C and Non-HDL-C</p>
         </header>
         
         <main class="p-4 md:p-6">
@@ -448,7 +522,7 @@
                     <div class="result-card">
                         <h3 class="result-title"><i class="fas fa-calculator"></i> Non-HDL Cholesterol</h3>
                         <div class="result-value" id="nonHdlResult">150 mg/dL</div>
-                        <div class="result-formula">Non-HDL-C = TC - HDL</div>
+                        <div class="result-formula">Non-HDL-C = TC − HDL-C</div>
                     </div>
                     
                     <div class="result-card">
@@ -461,7 +535,7 @@
                             <span>VLDL-C:</span>
                             <span id="friedewaldVldl">30.0 mg/dL</span>
                         </div>
-                        <div class="result-formula">LDL = TC - HDL - (TG / 5)</div>
+                        <div class="result-formula">LDL-C = TC − HDL-C − (TG / 5)</div>
                     </div>
                     
                     <div class="result-card">
@@ -474,11 +548,11 @@
                             <span>VLDL-C:</span>
                             <span id="martinVldl">31.5 mg/dL</span>
                         </div>
-                        <div class="result-formula">LDL = TC - HDL - (TG / factor)</div>
+                        <div class="result-formula">LDL-C = TC − HDL-C − (TG / factor)</div>
                     </div>
                     
                     <div class="result-card">
-                        <h3 class="result-title"><i class="fas fa-dna"></i> Sampson Method</h3>
+                        <h3 class="result-title"><i class="fas fa-dna"></i> Sampson-NIH Method</h3>
                         <div class="result-detail">
                             <span>LDL-C:</span>
                             <span id="sampsonLdl">102.3 mg/dL</span>
@@ -487,11 +561,14 @@
                             <span>VLDL-C:</span>
                             <span id="sampsonVldl">28.7 mg/dL</span>
                         </div>
-                        <div class="result-formula">LDL = TC/0.948 - HDL/ 0.971 - (TG/8.56 + (TG* nonHDL)/2140 - (TG*2)/16100) - 9.44</div>
+                        <div class="result-formula">
+                            LDL-C = TC/0.948 − HDL-C/0.971 − (TG/8.56 + (TG × nonHDL-C)/2,140 − TG²/16,100) − 9.44<br>
+                            VLDL-C = TG/8.59 + (TG × nonHDL-C)/2,250 − TG²/16,500
+                        </div>
                     </div>
                 </div>
                 
-                <h3 class="card-title" style="margin-top: 2rem;"><i class="fas fa-list"></i> LDL Cholesterol Categories</h3>
+                <h3 class="card-title" style="margin-top: 2rem;"><i class="fas fa-list"></i> LDL Cholesterol Categories (ATP III)</h3>
                 <div class="categories-grid">
                     <div class="category optimal" id="optimalCategory">
                         <div class="category-title">Optimal</div>
@@ -500,17 +577,17 @@
                     </div>
                     <div class="category near-optimal" id="nearOptimalCategory">
                         <div class="category-title">Near Optimal</div>
-                        <div class="category-range">100-129 mg/dL</div>
+                        <div class="category-range">100–129 mg/dL</div>
                         <div class="category-indicator"><i class="fas fa-circle"></i></div>
                     </div>
                     <div class="category borderline" id="borderlineCategory">
                         <div class="category-title">Borderline</div>
-                        <div class="category-range">130-159 mg/dL</div>
+                        <div class="category-range">130–159 mg/dL</div>
                         <div class="category-indicator"><i class="fas fa-circle"></i></div>
                     </div>
                     <div class="category high" id="highCategory">
                         <div class="category-title">High</div>
-                        <div class="category-range">160-189 mg/dL</div>
+                        <div class="category-range">160–189 mg/dL</div>
                         <div class="category-indicator"><i class="fas fa-circle"></i></div>
                     </div>
                     <div class="category very-high" id="veryHighCategory">
@@ -522,14 +599,9 @@
             </div>
         </main>
         
-        <footer>
-            <p>Note: This calculator is for educational purposes only. Consult a healthcare professional for medical advice. We do not store any data.</p>
-            <p class="mt-2"> Developed by <a href="https://clinicalsci.info/" target="_blank" rel="noopener noreferrer">Clinicalsci</a> (2025) </p>
-            <p><a href="https://s4n7.github.io/ldl-calculator/" target="_blank" rel="noopener noreferrer">
-             <i class="fab fa-github" style="font-size: 24px; color: #333; margin-right: 8px;"></i> View on GitHub
-              </a>
-            </p>
-        </footer>
+        <div class="disclaimer">
+            <p>For educational purposes only. Consult a healthcare professional for medical advice. No data is stored.</p>
+        </div>
     </div>
 
     <script>
@@ -623,7 +695,6 @@
         
         function convertInputs(direction) {
             const inputs = [hdlInput, tcInput, tgInput];
-            const convFactors = [CHOL_CONVERSION, CHOL_CONVERSION, TRIG_CONVERSION];
             
             inputs.forEach((input, index) => {
                 let value = parseFloat(input.value) || 0;
@@ -711,13 +782,15 @@
             martinLdl.textContent = formatResult(martinLdlValue, isMmol, CHOL_CONVERSION) + ' ' + unit;
             martinVldl.textContent = formatResult(martinVldlValue, isMmol, CHOL_CONVERSION) + ' ' + unit;
             
-            // Calculate Sampson
+            // Calculate Sampson-NIH (both equations verified against published formulas)
             let sampsonLdlValue = 0;
             let sampsonVldlValue = 0;
             
             if (tg <= 3000) {
-                sampsonVldlValue = tg / 8.59 + (tg * nonHdl) / 2250 - (tg**2) / 16500
-                sampsonLdlValue = tc / 0.948 - hdl / 0.971 - (tg / 8.56 + (tg * nonHdl) / 2140 - (tg**2) / 16100) - 9.44
+                // Sampson-NIH VLDL-C: TG/8.59 + (TG × nonHDL-C)/2250 − TG²/16500
+                sampsonVldlValue = tg / 8.59 + (tg * nonHdl) / 2250 - (tg ** 2) / 16500;
+                // Sampson-NIH LDL-C: TC/0.948 − HDL-C/0.971 − (TG/8.56 + (TG × nonHDL-C)/2140 − TG²/16100) − 9.44
+                sampsonLdlValue = tc / 0.948 - hdl / 0.971 - (tg / 8.56 + (tg * nonHdl) / 2140 - (tg ** 2) / 16100) - 9.44;
             } else {
                 warnings.push('Sampson equation not recommended for TG > 3000 mg/dL');
             }
@@ -728,7 +801,7 @@
             // Show warnings
             displayWarnings(warnings, tg);
             
-            // Update LDL category indicators
+            // Update LDL category indicators (based on Martin/Hopkins LDL-C)
             updateLdlCategory(martinLdlValue);
         }
         
